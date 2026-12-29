@@ -199,22 +199,25 @@ public final class SkinBridgePlugin extends JavaPlugin implements Listener {
         Optional<SkinDatabase.Assignment> removed = database.delete(nickname);
         if (removed.isEmpty()) return;
         SkinDatabase.Assignment assignment = removed.get();
-        if (assignment.playerUuid() != null) {
-            skinsRestorer.getPlayerStorage().removeSkinIdOfPlayer(assignment.playerUuid());
-        }
-        skinsRestorer.getSkinStorage().removeSkinData(SkinIdentifier.ofCustom(assignment.skinId()));
 
         Bukkit.getScheduler().runTask(this, () -> {
-            Player player = Bukkit.getPlayerExact(nickname);
-            if (player == null) return;
-            Bukkit.getScheduler().runTaskAsynchronously(this, () ->
-                    skinsRestorer.getPlayerStorage().removeSkinIdOfPlayer(player.getUniqueId()));
-            Bukkit.getScheduler().runTask(this, () -> {
-                if (!player.isOnline()) return;
-                try {
-                    skinsRestorer.getSkinApplier(Player.class).applySkin(player);
-                } catch (Exception exception) {
-                    getLogger().log(Level.WARNING, "Could not restore default skin for " + nickname, exception);
+            Player onlinePlayer = Bukkit.getPlayerExact(nickname);
+            UUID targetUuid = onlinePlayer != null ? onlinePlayer.getUniqueId() : assignment.playerUuid();
+            Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
+                if (targetUuid != null) {
+                    skinsRestorer.getPlayerStorage().removeSkinIdOfPlayer(targetUuid);
+                }
+                skinsRestorer.getSkinStorage().removeSkinData(
+                        SkinIdentifier.ofCustom(assignment.skinId()));
+                if (onlinePlayer != null) {
+                    Bukkit.getScheduler().runTask(this, () -> {
+                        if (!onlinePlayer.isOnline()) return;
+                        try {
+                            skinsRestorer.getSkinApplier(Player.class).applySkin(onlinePlayer);
+                        } catch (Exception exception) {
+                            getLogger().log(Level.WARNING, "Could not restore default skin for " + nickname, exception);
+                        }
+                    });
                 }
             });
         });
