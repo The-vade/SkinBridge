@@ -1,0 +1,15 @@
+name: SkinBridge
+version: 0.1.0
+main: net.thevade.skinbridge.SkinBridgePlugin
+api-version: '1.20'
+depend: [SkinsRestorer]
+description: Telegram-controlled custom skins for Purpur
+commands:
+  skinbridge:
+    description: SkinBridge status
+    usage: /skinbridge status
+    permission: skinbridge.admin
+permissions:
+  skinbridge.admin:
+    description: View SkinBridge status
+    default: op
