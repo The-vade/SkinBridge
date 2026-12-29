@@ -1,0 +1,7 @@
+# Change this before exposing the API to the Telegram bot.
+api-token: "CHANGE_ME_GENERATE_A_LONG_RANDOM_SECRET"
+
+# Keep localhost if the bot runs on the same machine as the Minecraft server.
+# For remote bot hosting, use a private network or HTTPS reverse proxy.
+bind-address: "127.0.0.1"
+port: 8765
