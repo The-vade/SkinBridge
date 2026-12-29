@@ -55,7 +55,7 @@ Install dependencies from `bot/requirements.txt`, then set these environment var
 - `MINESKIN_API_KEY` — optional MineSkin API key; without it, the public service limits apply.
 - `DATABASE_PATH` — optional; defaults to `skinbridge.sqlite3`.
 
-Start with `python -m bot.main` from the repository root, or `python main.py` from the `bot` directory.
+Start with `python -m bot.main` from the repository root.
 
 Do not commit bot tokens or API secrets. Use environment variables or your hosting provider's secret manager.
 
