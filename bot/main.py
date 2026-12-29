@@ -20,7 +20,7 @@ from aiogram.types import (
 )
 from aiogram.types.input_file import BufferedInputFile
 
-from skinbridge.validation import SkinValidationError, validate_nickname, validate_skin_png
+from bot.skinbridge.validation import SkinValidationError, validate_nickname, validate_skin_png
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -259,8 +259,11 @@ async def main() -> None:
             return
         try:
             nickname = validate_nickname(command.args)
-            old_name = store.get(message.from_user.id)
-            old_name = old_name["minecraft_name"] if old_name else None
+            current = store.get(message.from_user.id)
+            old_name = current["minecraft_name"] if current else None
+            owner = store.owner_of(nickname)
+            if owner is not None and owner != message.from_user.id:
+                raise ValueError("Этот ник уже занят другим Telegram-пользователем.")
             if old_name and old_name.casefold() != nickname.casefold():
                 await reset_skin(old_name)
             store.bind(message.from_user.id, nickname)
