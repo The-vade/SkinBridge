@@ -176,6 +176,7 @@ public final class SkinBridgePlugin extends JavaPlugin implements Listener {
             if (player == null) return;
             Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
                 try {
+                    database.setPlayerUuid(nickname, player.getUniqueId());
                     skinsRestorer.getPlayerStorage().setSkinIdOfPlayer(
                             player.getUniqueId(), SkinIdentifier.ofCustom(skinId));
                     Bukkit.getScheduler().runTask(this, () -> {
